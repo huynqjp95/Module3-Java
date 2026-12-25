@@ -1,4 +1,4 @@
-package Session14.exercise4.database;
+package Session14.exercise4;
 
 import java.math.BigDecimal;
 import java.sql.CallableStatement;

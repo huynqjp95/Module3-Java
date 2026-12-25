@@ -1,3 +1,5 @@
+drop database if exists exercise;
+create database exercise;
 use exercise;
 create table products (
     product_id int auto_increment primary key ,
@@ -97,14 +99,18 @@ delimiter ;
 
     -- Thống kê số lượng sản phẩm theo danh mục
 delimiter //
-create procedure count_products_by_catalog(in_catalog varchar(100))
+create procedure count_products_by_catalog()
 begin
-    select * from products where product_catalog = in_catalog;
+    select product_catalog, count(*) as total
+    from products
+    group by product_catalog;
 end //
 delimiter ;
 
-call get_all_products();
-call check_exist_catalog('phong',@rs);
-select @rs;
-call add_product('Dell SX',2000,'Strong','2025-12-22','Laptop');
-call update_product_by_id(1,'Iphone 18Pro',1200,'Beautiful','2026-12-22','Phone',1);
+-- Sắp xếp sản phẩm theo giá tăng dần
+delimiter //
+create procedure sort_products_by_price()
+begin
+    select * from products order by product_price asc;
+end //
+delimiter ;

@@ -1,4 +1,4 @@
-package Session14.exercise4.database;
+package Session14.exercise4;
 
 public class App {
     public static void main(String[] args) {
